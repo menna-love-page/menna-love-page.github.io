@@ -48,6 +48,8 @@ body { background-color:#FF8DB8; background: linear-gradient(135deg,#FFB6C1 0%,#
 .mm-vid { padding:20px; }
 .mm-soon{width:100%;min-height:220px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'MmAmiri',serif;font-size:2.2rem;color:#FF1493;background:#FFE4EC;border-radius:20px;border:3px dashed #FFB6C1;padding:20px;box-sizing:border-box}
 .mm-vidwrap{position:relative;width:100%;padding-top:56.25%;border-radius:15px;overflow:hidden;background:#000}.mm-vidwrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.mm-song{margin-bottom:20px}
+#mmMute{position:fixed;bottom:18px;left:18px;z-index:50;width:48px;height:48px;border-radius:50%;border:2px solid #FF69B4;background:rgba(255,255,255,.92);font-size:22px;line-height:1;cursor:pointer;display:none;box-shadow:0 4px 14px rgba(255,105,180,.4);padding:0}
 .mm-vidph { aspect-ratio:16/9; border-radius:15px; background:#222; color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.3rem; }
 .mm-player { padding:40px; text-align:center; position:relative; }
 .mm-player::before { content:'🎵'; position:absolute; top:15px; right:20px; font-size:2rem; opacity:.3; }
@@ -92,10 +94,10 @@ html,body{min-height:100%}.mm-root{min-height:100vh}
 <section class="mm-section mm-memories"><h2 class="mm-st">Our Beautiful Memories</h2><div class="mm-panel mm-gallery"><div class="mm-scroll">
 <div class="mm-soon">إن شاء الله في المستقبل 💕</div>
 </div></div></section>
-<section class="mm-section mm-video"><h2 class="mm-st">Special Video</h2><div class="mm-panel mm-vid"><div class="mm-vidwrap"><iframe src="https://www.youtube.com/embed/djvatb6bGHw?end=64&rel=0&playsinline=1&modestbranding=1" title="video" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div></section>
-<section class="mm-section mm-music"><h2 class="mm-st">Our Favorite Song</h2><div class="mm-panel mm-player"><div class="mm-bar"><span>▶</span><i></i><em>0:00</em></div><p class="mm-note">كل ما بسمع الأغنية دي بحبك أكتر وأكتر</p></div></section>
+<section class="mm-section mm-video"><h2 class="mm-st">Special Video</h2><div class="mm-panel mm-vid"><div class="mm-vidwrap"><iframe src="https://www.youtube.com/embed/djvatb6bGHw?end=57&rel=0&playsinline=1&modestbranding=1" title="video" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div></section>
+<section class="mm-section mm-music"><h2 class="mm-st">Our Favorite Song</h2><div class="mm-panel mm-player"><div class="mm-vidwrap mm-song"><iframe src="https://www.youtube.com/embed/ysiMLAwehdI?start=47&end=72&rel=0&playsinline=1&modestbranding=1" title="song" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="mm-note">كل ما بسمع الأغنية دي بحبك أكتر وأكتر</p></div></section>
 <section class="mm-section mm-final"><div class="mm-panel mm-love"><h1 class="mm-word">بحبك</h1><p class="mm-from">من يوسف إلى منّة ❤</p></div></section>
-</main></div><script>var BDAY={day:28,month:12};
+</main><button type="button" id="mmMute" aria-label="mute">🔊</button></div><script>var BDAY={day:28,month:12};
 var ERR=["لا يا قمر 🌙 مش دي المعلومات الصح!","يا حبيبتي 💕 التاريخ ده مش بتاعك!","غلط يا جميل 🌹 حاولي تاني!","لا يا عسل 🍯 ده مش تاريخ ميلادك!","يا روحي 💖 ركزي شوية!","يا قلبي ❤️ التاريخ ده غلط!"];
 var HEART='url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20d%3D%27M50%2088%20C10%2058%206%2030%2024%2018%20C38%209%2048%2018%2050%2028%20C52%2018%2062%209%2076%2018%20C94%2030%2090%2058%2050%2088%20Z%27%20fill%3D%27%23ffc0cb%27%20stroke%3D%27%23ff6b81%27%20stroke-width%3D%274%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E")';
 var hc=document.getElementById('hearts');
@@ -105,11 +107,16 @@ function initAudio(){try{var AC=window.AudioContext||window.webkitAudioContext;i
 function chime(){if(!actx||played)return;played=true;try{var t0=actx.currentTime+0.05,notes=[523.25,659.25,783.99,1046.5];for(var k=0;k<notes.length;k++){var o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=notes[k];var st=t0+k*0.28;g.gain.setValueAtTime(0.0001,st);g.gain.exponentialRampToValueAtTime(0.12,st+0.04);g.gain.exponentialRampToValueAtTime(0.0001,st+1.4);o.connect(g);g.connect(actx.destination);o.start(st);o.stop(st+1.5);}
 for(var b=0;b<2;b++){var o2=actx.createOscillator(),g2=actx.createGain();o2.type='sine';o2.frequency.value=60;var bs=t0+1.5+b*0.35;g2.gain.setValueAtTime(0.0001,bs);g2.gain.exponentialRampToValueAtTime(0.25,bs+0.03);g2.gain.exponentialRampToValueAtTime(0.0001,bs+0.25);o2.connect(g2);g2.connect(actx.destination);o2.start(bs);o2.stop(bs+0.3);}}catch(e){}}
 function watchPoem(){var el=document.querySelector('.mm-poetry');if(!el)return;if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if(es[i].isIntersecting){chime();io.disconnect();}}},{threshold:0.3});io.observe(el);}else{chime();}}
+var master=null,muted=false,loopOn=false,loopTimer=null;
+var CH=[[220,261.63,329.63],[174.61,220,261.63],[261.63,329.63,392],[196,246.94,293.66]];
+function note(f,st,dur,vol){try{var o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,st);g.gain.exponentialRampToValueAtTime(vol,st+0.08);g.gain.exponentialRampToValueAtTime(0.0001,st+dur);o.connect(g);g.connect(master);o.start(st);o.stop(st+dur+0.1);}catch(e){}}
+function bar(n){if(!actx||!master)return;var t=actx.currentTime+0.1,c=CH[n%4],q=0.6;for(var i=0;i<8;i++){note(c[i%3]*(i>2&&i<6?2:1),t+i*q*0.5,1.6,0.05);}note(c[0]/2,t,2.4,0.06);}
+function startLoop(){if(loopOn||!actx)return;loopOn=true;try{master=actx.createGain();master.gain.value=muted?0:0.7;master.connect(actx.destination);}catch(e){return;}var n=0;bar(n++);loopTimer=setInterval(function(){bar(n++);},4800);var b=document.getElementById('mmMute');if(b){b.style.display='block';b.addEventListener('click',function(){muted=!muted;if(master)master.gain.value=muted?0:0.7;b.innerHTML=muted?'\uD83D\uDD07':'\uD83D\uDD0A';});}}
 var err=document.getElementById('err'),timer;
 function showErr(m){err.textContent=m;err.className='mm-error show';clearTimeout(timer);timer=setTimeout(function(){err.className='mm-error';err.textContent='';},3000);}
 function check(){var d=parseInt(document.getElementById('day').value,10),m=parseInt(document.getElementById('month').value,10);
 if(!d||!m){showErr('يا حبيبتي 💕 أدخلي اليوم والشهر الأول!');return;}
-if(d===BDAY.day&&m===BDAY.month){initAudio();var l=document.getElementById('login');l.style.opacity='0';l.style.transform='scale(.8)';setTimeout(function(){l.style.display='none';var mn=document.getElementById('main');mn.className='mm-main';window.scrollTo(0,0);watchPoem();},500);}
+if(d===BDAY.day&&m===BDAY.month){initAudio();var l=document.getElementById('login');l.style.opacity='0';l.style.transform='scale(.8)';setTimeout(function(){l.style.display='none';var mn=document.getElementById('main');mn.className='mm-main';window.scrollTo(0,0);watchPoem();startLoop();},500);}
 else showErr(ERR[Math.floor(Math.random()*ERR.length)]);}
 document.getElementById('go').addEventListener('click',check);
 ['day','month'].forEach(function(id){document.getElementById(id).addEventListener('keypress',function(e){if(e.key==='Enter')check();});});
