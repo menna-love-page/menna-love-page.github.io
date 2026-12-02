@@ -71,7 +71,7 @@ html,body{min-height:100%}.mm-root{min-height:100vh}
 
 .mm-box,.mm-line,.mm-section{opacity:1}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
-.mm-credit{font-family:'MmVibes',cursive;direction:ltr;text-align:center;color:#fff;font-size:30px;line-height:1.2;text-shadow:0 1px 3px rgba(194,24,91,.9),0 0 10px rgba(194,24,91,.6)}.mm-login .mm-box{margin-top:56px}.mm-credit.top{position:absolute;top:6px;left:0;right:0;z-index:50;pointer-events:none}.mm-credit.bot{padding:10px 0 40px}.mm-vidwrap.mm-own{padding-top:66.67%}.mm-vidwrap video{position:absolute;top:0;left:0;width:100%;height:100%;background:#000;object-fit:contain}</style></head>
+.mm-credit{font-family:'MmVibes',cursive;direction:ltr;text-align:center;color:#fff;font-size:30px;line-height:1.2;text-shadow:0 1px 3px rgba(194,24,91,.9),0 0 10px rgba(194,24,91,.6)}.mm-login .mm-box{margin-top:56px}.mm-credit.top{position:absolute;top:6px;left:0;right:0;z-index:50;pointer-events:none}.mm-credit.bot{padding:10px 0 40px}.mm-vidwrap.mm-own{padding-top:66.67%}.mm-vidwrap video{position:absolute;top:0;left:0;width:100%;height:100%;background:#000;object-fit:contain}.mm-songbox{display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 12px;border-radius:15px;background:linear-gradient(135deg,#ffe3ee,#ffc2d9)}.mm-songicon{font-size:46px;line-height:1}#mmSong{width:100%;max-width:520px;border-radius:30px;accent-color:#ff1493}</style></head>
 <body><div class="mm-root" dir="rtl" lang="ar"><div class="mm-credit top">Made by Yossef</div>
 <div class="mm-hearts" id="hearts" aria-hidden="true"></div>
 <div class="mm-login" id="login"><div class="mm-box">
@@ -95,7 +95,7 @@ html,body{min-height:100%}.mm-root{min-height:100vh}
 <div class="mm-soon">إن شاء الله في المستقبل 💕</div>
 </div></div></section>
 <section class="mm-section mm-video"><h2 class="mm-st">Special Video</h2><div class="mm-panel mm-vid"><div class="mm-vidwrap mm-own"><video src="./2-menna-video.mp4" controls playsinline preload="metadata" title="video"></video></div></div></section>
-<section class="mm-section mm-music"><h2 class="mm-st">Our Favorite Song</h2><div class="mm-panel mm-player"><div class="mm-vidwrap mm-song"><iframe src="https://www.youtube.com/embed/djvatb6bGHw?start=0&end=57&rel=0&playsinline=1&modestbranding=1" title="song" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="mm-note">كل ما بسمع الأغنية دي بحبك أكتر وأكتر</p></div></section>
+<section class="mm-section mm-music"><h2 class="mm-st">Our Favorite Song</h2><div class="mm-panel mm-player"><div class="mm-songbox"><div class="mm-songicon">🎵</div><audio id="mmSong" src="./1-menna-song.mp3" controls preload="metadata"></audio></div><p class="mm-note">كل ما بسمع الأغنية دي بحبك أكتر وأكتر</p></div></section>
 <section class="mm-section mm-final"><div class="mm-panel mm-love"><h1 class="mm-word">بحبك</h1><p class="mm-from">من يوسف إلى منّة ❤</p></div></section>
 <div class="mm-credit bot">Made by Yossef</div></main><button type="button" id="mmMute" aria-label="mute">🔊</button></div><script>var BDAY={day:28,month:12};
 var ERR=["لا يا قمر 🌙 مش دي المعلومات الصح!","يا حبيبتي 💕 التاريخ ده مش بتاعك!","غلط يا جميل 🌹 حاولي تاني!","لا يا عسل 🍯 ده مش تاريخ ميلادك!","يا روحي 💖 ركزي شوية!","يا قلبي ❤️ التاريخ ده غلط!"];
@@ -120,4 +120,4 @@ if(d===BDAY.day&&m===BDAY.month){initAudio();var l=document.getElementById('logi
 else showErr(ERR[Math.floor(Math.random()*ERR.length)]);}
 document.getElementById('go').addEventListener('click',check);
 ['day','month'].forEach(function(id){document.getElementById(id).addEventListener('keypress',function(e){if(e.key==='Enter')check();});});
-</script></body></html>
+var sg=document.getElementById('mmSong');if(sg){sg.addEventListener('play',function(){if(master)master.gain.value=0;});function rs(){if(master&&!muted)master.gain.value=0.7;}sg.addEventListener('pause',rs);sg.addEventListener('ended',rs);}</script></body></html>
