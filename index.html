@@ -46,6 +46,8 @@ body { background-color:#FF8DB8; background: linear-gradient(135deg,#FFB6C1 0%,#
 .mm-item { flex:0 0 auto; width:350px; height:350px; border-radius:20px; display:flex; align-items:center; justify-content:center; color:#fff; font-family:Arial,sans-serif; font-size:1.6rem; box-shadow:0 10px 30px var(--shadow),0 0 20px rgba(255,105,180,.2); transition: transform .3s, box-shadow .3s; border:3px solid rgba(255,182,193,.3); cursor:pointer; }
 .mm-item:hover { transform:translateY(-10px) scale(1.05); box-shadow:0 20px 50px var(--shadow),0 0 30px rgba(255,105,180,.4); border-color:var(--pink); }
 .mm-vid { padding:20px; }
+.mm-soon{width:100%;min-height:220px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'MmAmiri',serif;font-size:2.2rem;color:#FF1493;background:#FFE4EC;border-radius:20px;border:3px dashed #FFB6C1;padding:20px;box-sizing:border-box}
+.mm-vidwrap{position:relative;width:100%;padding-top:56.25%;border-radius:15px;overflow:hidden;background:#000}.mm-vidwrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
 .mm-vidph { aspect-ratio:16/9; border-radius:15px; background:#222; color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.3rem; }
 .mm-player { padding:40px; text-align:center; position:relative; }
 .mm-player::before { content:'🎵'; position:absolute; top:15px; right:20px; font-size:2rem; opacity:.3; }
@@ -88,14 +90,9 @@ html,body{min-height:100%}.mm-root{min-height:100vh}
 <p class="mm-line" style="animation-delay:0.8s">يا منّة... أنا بحبك أوي</p>
 </div></section>
 <section class="mm-section mm-memories"><h2 class="mm-st">Our Beautiful Memories</h2><div class="mm-panel mm-gallery"><div class="mm-scroll">
-<div class="mm-item" style="background:#FFB6C1"><span>💕 صورة 1 💕</span></div>
-<div class="mm-item" style="background:#FF69B4"><span>💖 صورة 2 💖</span></div>
-<div class="mm-item" style="background:#FFB6C1"><span>💗 صورة 3 💗</span></div>
-<div class="mm-item" style="background:#FF69B4"><span>💓 صورة 4 💓</span></div>
-<div class="mm-item" style="background:#FFB6C1"><span>💞 صورة 5 💞</span></div>
-<div class="mm-item" style="background:#FF69B4"><span>💕 صورة 6 💕</span></div>
+<div class="mm-soon">إن شاء الله في المستقبل 💕</div>
 </div></div></section>
-<section class="mm-section mm-video"><h2 class="mm-st">Special Video</h2><div class="mm-panel mm-vid"><div class="mm-vidph">▶ الفيديو هيتحط هنا</div></div></section>
+<section class="mm-section mm-video"><h2 class="mm-st">Special Video</h2><div class="mm-panel mm-vid"><div class="mm-vidwrap"><iframe src="https://www.youtube.com/embed/djvatb6bGHw?end=64&rel=0&playsinline=1&modestbranding=1" title="video" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div></section>
 <section class="mm-section mm-music"><h2 class="mm-st">Our Favorite Song</h2><div class="mm-panel mm-player"><div class="mm-bar"><span>▶</span><i></i><em>0:00</em></div><p class="mm-note">كل ما بسمع الأغنية دي بحبك أكتر وأكتر</p></div></section>
 <section class="mm-section mm-final"><div class="mm-panel mm-love"><h1 class="mm-word">بحبك</h1><p class="mm-from">من يوسف إلى منّة ❤</p></div></section>
 </main></div><script>var BDAY={day:28,month:12};
@@ -103,11 +100,16 @@ var ERR=["لا يا قمر 🌙 مش دي المعلومات الصح!","يا ح
 var HEART='url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cpath%20d%3D%27M50%2088%20C10%2058%206%2030%2024%2018%20C38%209%2048%2018%2050%2028%20C52%2018%2062%209%2076%2018%20C94%2030%2090%2058%2050%2088%20Z%27%20fill%3D%27%23ffc0cb%27%20stroke%3D%27%23ff6b81%27%20stroke-width%3D%274%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E")';
 var hc=document.getElementById('hearts');
 for(var i=0;i<16;i++){var h=document.createElement('div');h.className='mm-heart';var s=80+((i*29)%80);h.style.left=((i*37+11)%100)+'%';h.style.animationDelay=((i*1.7)%15)+'s';h.style.width=h.style.height=s+'px';h.style.backgroundImage=HEART;hc.appendChild(h);}
+var actx=null,played=false;
+function initAudio(){try{var AC=window.AudioContext||window.webkitAudioContext;if(AC&&!actx){actx=new AC();}if(actx&&actx.state==='suspended'){actx.resume();}}catch(e){}}
+function chime(){if(!actx||played)return;played=true;try{var t0=actx.currentTime+0.05,notes=[523.25,659.25,783.99,1046.5];for(var k=0;k<notes.length;k++){var o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=notes[k];var st=t0+k*0.28;g.gain.setValueAtTime(0.0001,st);g.gain.exponentialRampToValueAtTime(0.12,st+0.04);g.gain.exponentialRampToValueAtTime(0.0001,st+1.4);o.connect(g);g.connect(actx.destination);o.start(st);o.stop(st+1.5);}
+for(var b=0;b<2;b++){var o2=actx.createOscillator(),g2=actx.createGain();o2.type='sine';o2.frequency.value=60;var bs=t0+1.5+b*0.35;g2.gain.setValueAtTime(0.0001,bs);g2.gain.exponentialRampToValueAtTime(0.25,bs+0.03);g2.gain.exponentialRampToValueAtTime(0.0001,bs+0.25);o2.connect(g2);g2.connect(actx.destination);o2.start(bs);o2.stop(bs+0.3);}}catch(e){}}
+function watchPoem(){var el=document.querySelector('.mm-poetry');if(!el)return;if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if(es[i].isIntersecting){chime();io.disconnect();}}},{threshold:0.3});io.observe(el);}else{chime();}}
 var err=document.getElementById('err'),timer;
 function showErr(m){err.textContent=m;err.className='mm-error show';clearTimeout(timer);timer=setTimeout(function(){err.className='mm-error';err.textContent='';},3000);}
 function check(){var d=parseInt(document.getElementById('day').value,10),m=parseInt(document.getElementById('month').value,10);
 if(!d||!m){showErr('يا حبيبتي 💕 أدخلي اليوم والشهر الأول!');return;}
-if(d===BDAY.day&&m===BDAY.month){var l=document.getElementById('login');l.style.opacity='0';l.style.transform='scale(.8)';setTimeout(function(){l.style.display='none';var mn=document.getElementById('main');mn.className='mm-main';window.scrollTo(0,0);},500);}
+if(d===BDAY.day&&m===BDAY.month){initAudio();var l=document.getElementById('login');l.style.opacity='0';l.style.transform='scale(.8)';setTimeout(function(){l.style.display='none';var mn=document.getElementById('main');mn.className='mm-main';window.scrollTo(0,0);watchPoem();},500);}
 else showErr(ERR[Math.floor(Math.random()*ERR.length)]);}
 document.getElementById('go').addEventListener('click',check);
 ['day','month'].forEach(function(id){document.getElementById(id).addEventListener('keypress',function(e){if(e.key==='Enter')check();});});
